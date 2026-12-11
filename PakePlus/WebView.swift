@@ -42,10 +42,10 @@ struct WebView: UIViewRepresentable {
         let webView = WKWebView(frame: .zero, configuration: webConfiguration)
         webView.uiDelegate = context.coordinator
         webView.navigationDelegate = context.coordinator
-        // transparent background
-        webView.isOpaque = false
-        webView.backgroundColor = .clear
-        webView.scrollView.backgroundColor = .clear
+        // black background: remove white bars on status bar / home indicator
+        webView.isOpaque = true
+        webView.backgroundColor = .black
+        webView.scrollView.backgroundColor = .black
         // JS bridge: blob download
         webView.configuration.userContentController.add(context.coordinator, name: "blobDownload")
 
